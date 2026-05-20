@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+debug_*.png
+debug_*.jpg
+thumb_*.png
+yolo26n.pt
+data_new/
+
+# Model training artifacts
+models/cs2_head_yolov11n*/
+models/cs2_head_yolov11n_v*
+models/cs2_head_yolov11n.onnx
+models/*.whl
+models/yolo11n.pt
+tests/*.jpg

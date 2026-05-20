@@ -1,0 +1,50 @@
+# CS2 Aim Assist Configuration
+
+# ---- General ----
+enabled: false
+aim_mode: "hold"            # "hold" / "toggle" / "esp_only"
+hold_key: "mouse5"           # Hold-to-aim key (mouse5 = 侧键)
+toggle_key: "f2"            # Toggle on/off key
+exit_key: "f8"              # Emergency exit
+show_overlay: true
+
+# ---- Screen Capture ----
+capture:
+  obs_camera_index: 1       # OBS Virtual Camera device index
+  screen_res: [1920, 1080]  # Game resolution
+  center_crop: [640, 640]   # Model input size
+  target_fps: 60            # Capture frame rate
+
+# ---- Detection ----
+detection:
+  model_path: "models/cs2_head_yolov11n.pt"  # Original trained model (Roboflow dataset)
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  imgsz: 640
+  device: "cuda:0"
+  fp16: true
+  warmup_iterations: 10
+  # Mask regions (model 640×640 coords) to black out before inference
+  # CS2 HUD elements that cause false positives
+  mask_regions: []
+
+# ---- Aiming ----
+aimbot:
+  fov_radius: 300           # Max pixel distance from crosshair
+  strategy: "closest"       # closest | largest | highest_conf
+  sensitivity_scale: 1.5    # Model pixels → mouse counts multiplier
+  smoothness: 0.5           # 0.0=instant, 1.0=slow (higher=less jitter)
+  max_step_size: 25         # Max model pixels per frame
+  dead_zone: 5              # Stop moving when error < N pixels
+
+# ---- Overlay ----
+overlay:
+  fps_display: true
+  bbox_display: true
+  crosshair_color: [0, 255, 0]     # Green
+  target_color: [0, 0, 255]        # Red
+  detection_color: [255, 255, 255]  # White
+
+# ---- Profiling ----
+profiling:
+  show_terminal_fps: true
